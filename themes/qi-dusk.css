@@ -116,7 +116,7 @@ html[data-theme="qi-dusk"] {
   /* ---- 侧栏 ---- */
   --gd-color-sidebar-bg: var(--qd-sidebar-bg);
   --gd-color-sidebar-bg-hover: rgba(40, 36, 43, 0.85);
-  --gd-color-sidebar-bg-active: var(--qd-red-deep);
+  --gd-color-sidebar-bg-active: var(--gd-color-selection-bg);
   --gd-color-sidebar-text: #d6d3d0;
   --gd-color-sidebar-text-hover: #f0eeec;
   --gd-color-sidebar-text-active: #ffffff;
@@ -131,7 +131,7 @@ html[data-theme="qi-dusk"] {
   --gd-color-conversation-bg: transparent;
   --gd-color-conversation-text: #c9c5c2;
   --gd-color-conversation-border: transparent;
-  --gd-color-conversation-bg-active: rgba(142, 42, 49, 0.85);
+  --gd-color-conversation-bg-active: var(--gd-color-selection-bg);
   --gd-color-conversation-text-active: #ffffff;
   --gd-color-conversation-bg-hover: rgba(255, 255, 255, 0.06);
   --gd-color-conversation-text-hover: #f0eeec;
@@ -151,7 +151,12 @@ html[data-theme="qi-dusk"] {
   /* ---- 输入坞 / 表单 ---- */
   --gd-color-input-bg: rgba(16, 14, 18, 0.93);
   --gd-color-input-border: var(--qd-red-dim);
-  --gd-color-field-option-bg-selected: rgba(177, 52, 64, 0.32);
+  --gd-color-selection-bg: rgba(112, 36, 44, 0.78);
+  --gd-color-selection-text: #f4eeee;
+  --gd-color-selection-border: rgba(210, 74, 82, 0.58);
+  --gd-color-field-option-bg-selected: var(--gd-color-selection-bg);
+  --gd-color-field-option-text-selected: var(--gd-color-selection-text);
+  --gd-color-field-option-border-selected: var(--gd-color-selection-border);
 
   /* ---- 浮层 ---- */
   --gd-color-overlay-bg: rgba(20, 18, 23, 0.96);
@@ -245,6 +250,16 @@ html[data-theme="qi-dusk"] {
   --gd-color-field-bg-hover: color-mix(in srgb, var(--gd-color-text) 10%, var(--gd-color-surface));
   --gd-color-field-option-bg-hover: color-mix(in srgb, var(--gd-color-text) 12%, var(--gd-color-surface));
   --gd-plugin-icon-tray-border: color-mix(in srgb, var(--gd-color-text) 18%, var(--gd-color-surface));
+}
+
+html[data-theme="qi-dusk"] .gd-tabs__item[aria-selected="true"] {
+  background: var(--gd-color-selection-bg);
+  color: var(--gd-color-selection-text);
+  box-shadow: inset 0 0 0 1px var(--gd-color-selection-border);
+}
+
+html[data-theme="qi-dusk"] .gd-tabs__item[aria-selected="true"]:hover {
+  color: var(--gd-color-selection-text);
 }
 
 /* 内容卡：亮档壳下的可读性底衬（见 --qd-content-veil）
