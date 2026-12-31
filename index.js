@@ -22,6 +22,9 @@
  * 受约束路径，CSS 内相对 url() 以 CSS 文件位置为基准解析（themes/img/…），
  * 资源自包含于本目录，由后端 /plugins/:pluginId/assets 端点服务。
  *
+ * PluginApi **v6**：入口 `apply(ctx)`，主题走 `ctx.themes.register(...)`
+ *（v5 的 registerTheme 的等价物，宿主内部走同一套 normalize）。
+ *
  * `assetBase` 不能省：宿主用 `runtimeScript || assetBase` 判定「富主题」
  * （theme-runtime.ts:51 / plugin-api.ts:818），而 `ownsBackground` 的壁纸接管
  * 逻辑被关在这个判定里（theme-runtime.ts:197）。不声明 assetBase 时
@@ -51,18 +54,22 @@ class QiDuskSkinPlugin {
     this.manifest = {
       id: "qi-dusk-skin",
       name: "柒·残月都市（皮肤）",
-      version: "1.0.1",
+      version: "1.0.2",
       description: "原创 IP「柒」主题皮肤：全窗背景 + 左右立绘 + 半透明装甲面板（亮暗通用）",
       category: "user",
+      apiVersion: 6,
     };
   }
 
   /**
-   * @param {{ registerTheme: (t: object) => void }} api
+   * 装载期：注册主题（禁用再启用不会重复 apply）。
+   * 返回的 disposer 由宿主 effect scope 自动持有，卸载时回收注册。
+   *
+   * @param {{ themes: { register: (t: object) => unknown } }} ctx
    */
-  async onLoad(api) {
+  async apply(ctx) {
     for (const t of THEMES) {
-      api.registerTheme({
+      ctx.themes.register({
         id: t.id,
         name: t.name,
         primaryColor: t.primaryColor,
